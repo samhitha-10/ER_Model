@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ER Diagram - Payroll System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f5;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #1f4e79;
+        }
+
+        .buttons {
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            background: #1f4e79;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .diagram {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .box {
+            display: inline-block;
+            width: 220px;
+            background: white;
+            border-radius: 8px;
+            margin: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .box h3 {
+            background: #1f4e79;
+            color: white;
+            padding: 10px;
+            margin: 0;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .box ul {
+            list-style: none;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .box ul li {
+            padding: 3px;
+        }
+
+        .relation {
+            font-weight: bold;
+            margin: 10px;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>ER Diagram of Employee Payroll System</h1>
+
+<div class="buttons">
+    <button onclick="showAll()">Show Full Diagram</button>
+    <button onclick="showDepartment()">Department</button>
+    <button onclick="showEmployee()">Employee</button>
+    <button onclick="showPayroll()">Payroll</button>
+</div>
+
+<div id="diagram" class="diagram">
+
+    <!-- Department -->
+    <div class="box" id="dept">
+        <h3>Department</h3>
+        <ul>
+            <li>Department_ID</li>
+            <li>Department_Name</li>
+            <li>Location</li>
+        </ul>
+    </div>
+
+    <div class="relation">works in (1:N)</div>
+
+    <!-- Employee -->
+    <div class="box" id="emp">
+        <h3>Employee</h3>
+        <ul>
+            <li>Employee_ID</li>
+            <li>Name</li>
+            <li>Address</li>
+            <li>Phone</li>
+            <li>Salary</li>
+            <li>Department_ID (FK)</li>
+        </ul>
+    </div>
+
+    <div class="relation">receives (1:N)</div>
+
+    <!-- Payroll -->
+    <div class="box" id="pay">
+        <h3>Payroll</h3>
+        <ul>
+            <li>Payroll_ID</li>
+            <li>Pay_Date</li>
+            <li>Basic_Salary</li>
+            <li>Bonus</li>
+            <li>Net_Salary</li>
+        </ul>
+    </div>
+
+    <br><br>
+
+    <!-- Deduction -->
+    <div class="box">
+        <h3>Deduction</h3>
+        <ul>
+            <li>Deduction_ID</li>
+            <li>Deduction_Type</li>
+            <li>Amount</li>
+            <li>Employee_ID (FK)</li>
+        </ul>
+    </div>
+
+    <!-- Permanent -->
+    <div class="box">
+        <h3>Permanent Employee</h3>
+        <ul>
+            <li>PF_Number</li>
+            <li>Pension_Benefit</li>
+            <li>Annual_Bonus</li>
+        </ul>
+    </div>
+
+    <!-- Contract -->
+    <div class="box">
+        <h3>Contract Employee</h3>
+        <ul>
+            <li>Contract_Duration</li>
+            <li>Hourly_Pay</li>
+            <li>Agency_Name</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+
+function showAll() {
+    document.getElementById("diagram").style.display = "block";
+    showAllBoxes();
+}
+
+function showDepartment() {
+    showAll();
+    hideAll();
+    document.getElementById("dept").style.display = "inline-block";
+}
+
+function showEmployee() {
+    showAll();
+    hideAll();
+    document.getElementById("emp").style.display = "inline-block";
+}
+
+function showPayroll() {
+    showAll();
+    hideAll();
+    document.getElementById("pay").style.display = "inline-block";
+}
+
+function hideAll() {
+    let boxes = document.querySelectorAll(".box");
+    boxes.forEach(box => box.style.display = "none");
+}
+
+function showAllBoxes() {
+    let boxes = document.querySelectorAll(".box");
+    boxes.forEach(box => box.style.display = "inline-block");
+}
+
+</script>
+
+</body>
+</html>
